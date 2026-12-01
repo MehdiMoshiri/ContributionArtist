@@ -38,11 +38,31 @@ This creates `plans/2027-innovate/`:
 
 See the ready-made [INNOVATE 2027 plan](plans/2027-innovate/README.md).
 
+## Variations
+
+Choose these on the web page, or add them to the command.
+
+| Option | Command | What you get |
+| --- | --- | --- |
+| Light days: mixed (default) | `--shade mixed` | Any mix of white and light green: do 0 up to the light maximum |
+| Light days: white | `--shade white` | Empty squares: no contributions on light days |
+| Light days: light green | `--shade green` | An even light green: at least one contribution on every light day |
+| Negative | `--negative` | Dark background with light letters. Most days are heavy, weekends included |
+| One month | `--month 3` | A single letter or symbol in that month |
+
+Symbols: `-` `+` `!` `?` `♥` `★` `☺`. If the text starts with a hyphen, write `--text=-A`.
+
+A character is five weeks wide, and a month rarely holds five whole weeks, so a one-month plan covers about seven weeks: the character plus a frame week on each side. A few of its days belong to the neighbouring months; the calendar shows the exact dates.
+
+```sh
+npm run plan -- --text "♥" --year 2027 --month 2 --shade white
+```
+
 ## The rules
 
 1. **The plan is fixed.** Make it before the year starts and follow it as written. A missed day stays missed; nothing is rescheduled. The command refuses to overwrite an existing plan.
 2. **Heavy days** (the letters): reach the heavy range with real work.
-3. **Light days** (everything else): stay at or below the light maximum. Zero is fine, so the background may be any lighter shade.
+3. **Light days** (everything else): stay within the light range. By default zero is fine, so the background may be any lighter shade.
 
 ## Choosing the peak
 
@@ -70,7 +90,7 @@ The page is a static site. See [docs/DEPLOY.md](docs/DEPLOY.md) for Docker and n
 
 ## Limitations
 
-- Text only: A-Z, 0-9 and spaces, in a 5x5 font. Up to 8 letters fit.
+- Text and a few symbols in a 5x5 font; free pixel drawing is not supported. About 8 letters fit in a year.
 - The tool cannot check that your work is genuine. That part is up to you.
 
 ## Development

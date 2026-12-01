@@ -1,4 +1,4 @@
-// 5x5 pixel font. Letters occupy Monday-Friday, so heavy days never fall on a weekend.
+// 5x5 pixel font. Letters occupy Monday-Friday, so in a normal plan heavy days never fall on a weekend.
 const GLYPHS: Record<string, string> = {
   A: ".###. #...# ##### #...# #...#",
   B: "####. #...# ####. #...# ####.",
@@ -36,16 +36,40 @@ const GLYPHS: Record<string, string> = {
   "7": "##### ....# ...#. ..#.. ..#..",
   "8": ".###. #...# .###. #...# .###.",
   "9": ".###. #...# .#### ....# .###.",
+  "-": "... ... ### ... ...",
+  "+": "..#.. ..#.. ##### ..#.. ..#..",
+  "!": "..#.. ..#.. ..#.. ..... ..#..",
+  "?": ".###. #...# ..##. ..... ..#..",
+  "♥": ".#.#. ##### ##### .###. ..#..",
+  "★": "..#.. .###. ##### .###. .#.#.",
+  "☺": "..... .#.#. ..... #...# .###.",
   " ": "... ... ... ... ...",
 };
 
+/** Look-alike characters that keyboards and emoji pickers produce. */
+const ALIASES: Record<string, string> = {
+  "–": "-",
+  "—": "-",
+  "❤": "♥",
+  "♡": "♥",
+  "☆": "★",
+  "⭐": "★",
+  "🙂": "☺",
+};
+
+export const SYMBOLS = ["-", "+", "!", "?", "♥", "★", "☺"] as const;
 export const FONT_HEIGHT = 5;
+
+/** Upper-cases text and replaces look-alike characters with the ones the font draws. */
+export function normalizeText(text: string): string {
+  return [...text.trim().toUpperCase().replaceAll("️", "")].map((char) => ALIASES[char] ?? char).join("");
+}
 
 /** Renders text as FONT_HEIGHT rows of "#" and ".", with one empty column between characters. */
 export function renderText(text: string): string[] {
-  const glyphs = [...text.toUpperCase()].map((char) => {
+  const glyphs = [...normalizeText(text) || " "].map((char) => {
     const glyph = GLYPHS[char];
-    if (!glyph) throw new Error(`Unsupported character "${char}". Use A-Z, 0-9 and spaces.`);
+    if (!glyph) throw new Error(`Unsupported character "${char}". Use A-Z, 0-9, spaces and ${SYMBOLS.join(" ")}`);
     return glyph.split(" ");
   });
   return Array.from({ length: FONT_HEIGHT }, (_, row) => glyphs.map((g) => g[row]).join("."));

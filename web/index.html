@@ -21,7 +21,10 @@
           do a lot of work on GitHub, and which days to keep it light.
         </p>
         <ol>
-          <li>Type a word (up to 8 letters) and choose the year.</li>
+          <li>
+            Type a word (up to about 8 letters) and choose the year, or pick one month to draw a single letter or
+            symbol.
+          </li>
           <li>Download the calendar before that year starts.</li>
           <li>
             On green days, make that many real contributions (commits, pull requests, issues, reviews).
@@ -35,7 +38,7 @@
       </div>
 
       <form id="form">
-        <label class="word">Word
+        <label class="word">Word or symbol
           <input name="text" value="INNOVATE" autocomplete="off" spellcheck="false" />
         </label>
         <label>Year
@@ -44,6 +47,23 @@
         <label>Heavy-day peak
           <input name="peak" type="number" min="4" step="1" value="12" />
         </label>
+        <label>Draw in
+          <select name="month">
+            <option value="">Whole year</option>
+          </select>
+        </label>
+        <label>Light days look
+          <select name="shade">
+            <option value="mixed">Mixed white and light green</option>
+            <option value="white">All white (no contributions)</option>
+            <option value="green">All light green (at least 1)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input name="negative" type="checkbox" />
+          Negative: dark background, light letters
+        </label>
+        <div class="symbols" role="group" aria-label="Insert a symbol"><span>Symbols:</span></div>
       </form>
 
       <p id="error" role="alert" hidden></p>
@@ -67,7 +87,7 @@
             </div>
           </div>
           <p class="note">
-            Green dates are heavy days. The plan is fixed: if you miss a day, leave it and carry on.
+            Dark green dates are heavy days. The plan is fixed: if you miss a day, leave it and carry on.
             Download it before the year starts and follow that copy.
           </p>
           <div id="months"></div>
