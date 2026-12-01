@@ -1,0 +1,13 @@
+name: contribution-artist
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: contribution-artist
+    container_name: contribution-artist
+    restart: unless-stopped
+    ports:
+      # Reachable only from the server itself; your reverse proxy publishes it.
+      - "127.0.0.1:5244:80"

@@ -1,8 +1,10 @@
 {
   "compilerOptions": {
     "target": "es2023",
-    "module": "nodenext",
-    "types": ["node"],
+    "module": "preserve",
+    "types": [
+      "node"
+    ],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
@@ -10,5 +12,10 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "tests"]
+  "include": [
+    "src",
+    "tests",
+    "web",
+    "vite.config.ts"
+  ]
 }

@@ -1,9 +1,13 @@
-# GitHubContributionArt
+# ContributionArtist
+
+## 🌐 Try it online: [art.roseetiket.nl](https://art.roseetiket.nl)
+
+Type a word and get your work calendar in the browser. Nothing to install.
 
 **365 days. Real contributions. Zero fake commits.**
 Turn your real work into art.
 
-GitHubContributionArt gives you a date-by-date plan: which days to do a lot of work on GitHub and which days to keep it light, so that your yearly contribution graph spells a word.
+ContributionArtist gives you a date-by-date plan: which days to do a lot of work on GitHub and which days to keep it light, so that your yearly contribution graph spells a word.
 
 It only produces a plan. It does not connect to GitHub, create commits, or change dates.
 
@@ -13,6 +17,14 @@ Requires [Node.js](https://nodejs.org) 22.18 or later.
 
 ```sh
 npm install
+npm run dev
+```
+
+Open http://localhost:5173, type a word, and you get the preview and the work calendar right away, with downloads for your phone calendar, a spreadsheet or Markdown. Everything runs in your browser. `npm run build` puts a static version of the page in `dist/`.
+
+### Command line
+
+```sh
 npm run plan -- --text INNOVATE --year 2027
 ```
 
@@ -52,6 +64,10 @@ Pick a number you can reach with real work again and again, and check it against
 - **To see the whole picture**, open your profile and select the year, rather than the default "last year" view.
 - **Dark theme** reverses the brightness: the most active days appear brightest.
 
+## Hosting your own copy
+
+The page is a static site. See [docs/DEPLOY.md](docs/DEPLOY.md) for Docker and nginx instructions.
+
 ## Limitations
 
 - Text only: A-Z, 0-9 and spaces, in a 5x5 font. Up to 8 letters fit.
@@ -62,7 +78,10 @@ Pick a number you can reach with real work again and again, and check it against
 ```sh
 npm run check
 npm test
+npm run build
 ```
+
+The planning logic is in `src/` and is shared by the command line and the page in `web/`.
 
 This project is not affiliated with or endorsed by GitHub.
 

@@ -1,0 +1,11 @@
+# Add this file when Nginx Proxy Manager runs in Docker on the same server.
+# It puts the page on the proxy's network, so the proxy can reach it as "contribution-artist".
+services:
+  web:
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-infra}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ContributionArtist</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>ContributionArtist</h1>
+        <p>365 days. Real contributions. Zero fake commits.</p>
+      </header>
+
+      <div class="intro">
+        <p>
+          <strong>Write a word on your GitHub profile.</strong> The contribution graph is the grid of green squares
+          showing how active you were each day. This tool turns your word into a calendar: which days of the year to
+          do a lot of work on GitHub, and which days to keep it light.
+        </p>
+        <ol>
+          <li>Type a word (up to 8 letters) and choose the year.</li>
+          <li>Download the calendar before that year starts.</li>
+          <li>
+            On green days, make that many real contributions (commits, pull requests, issues, reviews).
+            On other days, stay within the light range.
+          </li>
+        </ol>
+        <p>
+          <strong>Heavy-day peak</strong> is the most contributions you plan for a busy day. This is only a planner:
+          it does not connect to your account and never creates or backdates commits.
+        </p>
+      </div>
+
+      <form id="form">
+        <label class="word">Word
+          <input name="text" value="INNOVATE" autocomplete="off" spellcheck="false" />
+        </label>
+        <label>Year
+          <input name="year" type="number" min="2008" max="9999" />
+        </label>
+        <label>Heavy-day peak
+          <input name="peak" type="number" min="4" step="1" value="12" />
+        </label>
+      </form>
+
+      <p id="error" role="alert" hidden></p>
+
+      <div id="result">
+        <p id="today" hidden></p>
+        <p id="summary"></p>
+
+        <section>
+          <h2>How it will look</h2>
+          <div class="scroll"><div id="graph" role="img"></div></div>
+        </section>
+
+        <section>
+          <div class="toolbar">
+            <h2>Work calendar</h2>
+            <div class="downloads">
+              <button type="button" data-download="ics">Phone calendar (.ics)</button>
+              <button type="button" data-download="csv">Spreadsheet (.csv)</button>
+              <button type="button" data-download="md">Markdown (.md)</button>
+            </div>
+          </div>
+          <p class="note">
+            Green dates are heavy days. The plan is fixed: if you miss a day, leave it and carry on.
+            Download it before the year starts and follow that copy.
+          </p>
+          <div id="months"></div>
+        </section>
+      </div>
+
+      <footer>
+        The calendar is computed in your browser.
+        <a href="https://github.com/MehdiMoshiri/ContributionArtist" rel="noreferrer">Source code on GitHub</a>.
+        Not affiliated with or endorsed by GitHub.
+        <div class="credit">
+          <span>Copyright &copy; 2026</span>
+          <span>Designed by <a href="https://roseetiket.nl" rel="noopener">RoseEtiket</a></span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

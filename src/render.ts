@@ -1,7 +1,7 @@
 import type { Day, Plan, Range } from "./plan.ts";
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MONTHS = [
+export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ];
@@ -87,7 +87,7 @@ export function renderIcs(plan: Plan): string {
       const title = `Heavy GitHub day: ${range(plan.heavy)} contributions`;
       return [
         "BEGIN:VEVENT",
-        `UID:${day.date}-${slug}@github-contribution-art`,
+        `UID:${day.date}-${slug}@contribution-artist`,
         `DTSTAMP:${plan.year}0101T000000Z`,
         `DTSTART;VALUE=DATE:${compact(start)}`,
         `DTEND;VALUE=DATE:${compact(end)}`,
@@ -105,7 +105,7 @@ export function renderIcs(plan: Plan): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//GitHubContributionArt//EN",
+    "PRODID:-//ContributionArtist//EN",
     ...events,
     "END:VCALENDAR",
     "",
